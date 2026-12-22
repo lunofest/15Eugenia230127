@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+      <meta property="og:title" content="Eugenia - Mis XV Años" />
+    <meta property="og:description"
+        content="¡La cuenta regresiva ha comenzado! Descubre los detalles y confirma tu asistencia." />
+
+    <meta property="og:image"
+        content="https://lunofest.github.io/15Eugenia230127/assets/imagenes/miniatura.png" />
+    <meta property="og:url" content="https://lunofest.github.io/15Eugenia230127/" />
+    <meta property="og:type" content="website" />
+
+    <meta property="og:image:type" content="image/png" />
+
+
+    <meta http-equiv="Cache-Control" content="no-store">
+    <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta http-equiv="Cache-Control" content="s-maxage=3600">
+    <meta http-equiv="Cache-Control" content="max-age=3600">
+
+    <script src="cache.js"></script>
+    <script src="main.js"></script>
+
+
+
+    <title>Eugenia - Mis 15 Años</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.css" />
+    <link rel="stylesheet" href="estilos/normalize.css?v10">
+    <link rel="stylesheet" href="estilos/styles.css?v10">
+    <link rel="stylesheet" href="estilos/mediaQueries.css?v10">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+</head>
+
+<body>
+
+
+    <header class="header">
+        <!-- 
+        <nav class="nav container" id="nav">
+            <a href="index.html">
+                <img class="nav__logo" src="assets/imagenes/logo.webp" alt="logo" data-aos="fade-left"
+                    data-aos-anchor="#example-anchor" data-aos-offset="500" data-aos-duration="700">
+            </a>
+
+            <div class="nav__icons">
+                <a href="#nav">
+                    <svg class="nav__open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="40"
+                        height="40">
+                        <path d="M3 6h18M3 12h18M3 18h18" />
+                    </svg>
+                </a>
+                <a href="#">
+                    <svg class="nav__close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="40"
+                        height="40">
+                        <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                </a>
+            </div>
+
+
+
+
+            <ul class="nav__items">
+
+                <li class="nav__links">
+                    <a class="nav__link" href="#temporizador">¿Cuánto falta?</a>
+                </li>
+                <li class="nav__links">
+                    <a class="nav__link" href="#donde">Ubicación</a>
+                </li>
+                <li class="nav__links">
+                    <a class="nav__link" href="#fotos">Fotos</a>
+                </li>
+                <li class="nav__links">
+                    <a class="nav__link" href="#playlist">Playlist</a>
+                </li>
+                <li class="nav__links">
+                    <a class="nav__link" href="#album">Álbum</a>
+                </li>
+                <li class="nav__links">
+                    <a class="nav__link" href="#correo">Confirmación</a>
+                </li>
+
+            </ul>
+
+
+        </nav> -->
+
+
+        <section class="temporizador " id="temporizador" data-aos="fade-up">
+            <h3 class="title title--tempo">Faltan</h3>
+            <div class="timer">
+                <div class="timer-item">
+                    <p class="timer-value" id="days">0</p>
+                    <p class="timer-label">Días</p>
+                </div>
+                <div class="timer-item">
+                    <p class="timer-value" id="hours">0</p>
+                    <p class="timer-label">Horas</p>
+                </div>
+                <div class="timer-item">
+                    <p class="timer-value" id="minutes">0</p>
+                    <p class="timer-label">Minutos</p>
+                </div>
+                <div class="timer-item">
+                    <p class="timer-value" id="seconds">0</p>
+                    <p class="timer-label">Segundos</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="flecha">
+
+            <img class="header__arrow" src="assets/vectores/arrow.svg" alt="">
+            <p class="flecha__text">Desliza</p>
+        </div>
+
+
+
+
+    </header>
+
+
+    <main>
+        <section class="music">
+            <h3 class="title music__title">Dale Play para más diversión!</h3>
+
+            <div class="music__container">
+                <audio id="audioPlayer" src="assets/musica.mp3"></audio>
+
+                <div class="controles">
+                    <!-- Botón Play/Pause -->
+                    <div class="controles__button" id="playPauseContainer">
+                        <img class="controles__img" id="play" src="assets/vectores/play.svg" alt="Play">
+                        <img class="controles__img hidden" id="pause" src="assets/vectores/pause.svg" alt="Pause">
+                    </div>
+
+                    <!-- Barra de progreso -->
+                    <input type="range" id="progressBar" class="progress-bar" min="0" value="0" step="0.1">
+
+                    <!-- Control de volumen -->
+                    <div class="volume-control">
+                        <i class="fas fa-volume-up volume-icon"></i>
+                        <input type="range" id="volumeBar" class="volume-bar" min="0" max="1" step="0.1" value="1">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <div class="lineSEPARADOR"></div>
+
+
+        <section class="frase" data-aos="fade-up">
+            <div class="block glow">
+                <p class="parrafo">Hay noches que se convierten en recuerdos eternos, y esta será una de ellas. <br> Te invito a compartir conmigo la magia de mis 15 años.</p>
+                <h3 class="title frase__title">Sábado</h3>
+                <h4 class="subtitle frase__subtitle">23 de Enero del2027</h4>
+                <h5 class="subtitle hora">21:30 a 05:45hs</h5>
+
+                <a class="button__cta" href="https://calendar.google.com/calendar/event?action=TEMPLATE&tmeid=NWczZ2M3ajdjcnU2YWJzMDk1Zmo5NGZiMGkgbHVub2Nvb3JwQG0&tmsrc=lunocoorp%40gmail.com">
+                    AGENDAR
+                </a>
+
+            </div>
+        </section>
+
+
+
+
+        <div class="lineSEPARADOR"></div>
+
+
+
+
+        <section class="donde" id="donde">
+
+            <div class="divIMAGEN">
+                <img class="divIMAGEN__icon" src="assets/imagenes/ubicacion.webp" alt="">
+            </div>
+
+            <!-- <img class="donde__img" src="assets/imagenes/salon.webp" alt=""> -->
+
+            <h3 class="title donde__title">Asociación Empleados de Comercio</h3>
+            <h4 class=" subtitle donde__text">Elena de la Vega N.º 859</h4>
+
+            <a class="button__cta" href="https://maps.app.goo.gl/j5dy8DuXRFmkXvco6">
+                VER UBICACION
+            </a>
+
+
+        </section>
+
+
+
+        <div class="lineSEPARADOR"></div>
+
+
+
+        <section class="itinerarios">
+            <h3 class="itinerario__aviso">Sábado 23 de Enero de 2027</h3>
+            <div class="itinerario">
+                <div class="line">
+                    <div class="progress-container">
+                        <div class="progress"></div>
+                    </div>
+                    <article class="itinerario__item item1">
+                        <img class="itinerario__icon icon1" src="assets/imagenes/iconos/iconoINVITADOS.webp" alt="">
+                        <div class="text left">
+                            <h6 class="itinerario__name">Ingreso de invitados</h6>
+                            <h6 class="itinerario__name itinerario__name2">21:30hs</h6>
+                        </div>
+                    </article>
+                    <article class="itinerario__item item2">
+                        <img class="itinerario__icon icon2" src="assets/imagenes/iconos/iconoQUINCEAÑERA.webp" alt="">
+                        <div class="text right">
+                            <h6 class="itinerario__name">Mi ingreso</h6>
+                            <h6 class="itinerario__name itinerario__name2">22:00hs</h6>
+                        </div>
+                    </article>
+                    <article class="itinerario__item item3">
+                        <img class="itinerario__icon icon3" src="assets/imagenes/iconos/iconoCENA.webp" alt="">
+                        <div class="text left">
+                            <h6 class="itinerario__name">Cena</h6>
+                            <h6 class="itinerario__name itinerario__name2">22:30hs</h6>
+                        </div>
+                    </article>
+                    <article class="itinerario__item item4">
+                        <img class="itinerario__icon icon4" src="assets/imagenes/iconos/iconoINICIOfiesta.webp" alt="">
+                        <div class="text right">
+                            <h6 class="itinerario__name">Inicio del baile</h6>
+                            <h6 class="itinerario__name itinerario__name2">00:00hs</h6>
+                        </div>
+                    </article>
+                    <article class="itinerario__item item5">
+                        <img class="itinerario__icon icon5" src="assets/imagenes/iconos/iconoFIN.webp" alt="">
+                        <div class="text left">
+                            <h6 class="itinerario__name">Fin de la fiesta</h6>
+                            <h6 class="itinerario__name itinerario__name2">05:45hs</h6>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+
+
+        <div class="lineSEPARADOR"></div>
+
+
+
+        <section class="asistencia">
+            <div class="divIMAGEN">
+                <img class="divIMAGEN__icon" src="assets/imagenes/asistencia.webp" alt="">
+            </div>
+
+            <h3 class="title asistencia__title">Es muy importante compartir MI NOCHE con ustedes ♡</h3>
+            <h4 class="subtitle asistencia__parrafo">Me encantaria que vengas, así que no te olvides de CONFIRMAR antes
+                del 20/01/27 tu asistencia con NOMBRE y APELLIDO. </h4>
+
+            <button class="button__cta" id="confirmacion">CONFIRMAR ASISTENCIA</button>
+
+            <div id="lightboxConfirmacion" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+                <span id="closeConfirmacion" class="close-button">cerrar</span>
+                <div class="confirmacion contenedor block glow" style="box-sizing: border-box; padding: 1.2em 1em; max-height: 90vh; overflow-y: auto;">
+                    <div class="confirmacion__container" style="padding: 0;">
+                        <h3 class="title" id="confirmTitle">Confirmar asistencia</h3>
+                        <div class="asistencia__datos">
+                            <label class="asistencia__label" for="confirmName">Nombre y Apellido:</label>
+                            <input class="input__text" type="text" id="confirmName" placeholder="Tu nombre y apellido">
+                            <label class="asistencia__label asistencia__label2" for="confirmMessage">Mensaje opcional:</label>
+                            <textarea class="input__text input__text2" id="confirmMessage" placeholder="Escribe tu mensaje (opcional)"></textarea>
+                            <div style="display: flex; flex-wrap: wrap; gap: .6em; justify-content: center; margin-top: 1em;">
+                                <button class="button__cta confirm-wa-btn" data-phone="542942460484" style="width: auto; flex: 1 1 30%; min-width: 150px; margin: 0; padding: .5em .6em; gap: .4em;">
+                                    <img class="whatsapp__icon" src="assets/vectores/whatsapp_redondo.svg" alt="">Confirmar a Cecilia
+                                </button>
+                                <button class="button__cta confirm-wa-btn" data-phone="542942447925" style="width: auto; flex: 1 1 30%; min-width: 150px; margin: 0; padding: .5em .6em; gap: .4em;">
+                                    <img class="whatsapp__icon" src="assets/vectores/whatsapp_redondo.svg" alt="">Confirmar a Julio
+                                </button>
+                                <button class="button__cta confirm-wa-btn" data-phone="542942473172" style="width: auto; flex: 1 1 30%; min-width: 150px; margin: 0; padding: .5em .6em; gap: .4em;">
+                                    <img class="whatsapp__icon" src="assets/vectores/whatsapp_redondo.svg" alt="">Confirmar a Euge
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+
+        <div class="lineSEPARADOR"></div>
+
+
+
+
+        <section style="display:none" class="menu">
+
+            <div class="divIMAGEN">
+                <img class="divIMAGEN__icon" src="assets/imagenes/cena.webp" alt="">
+            </div>
+
+            <h3 class="title menu__title">Si necesitas algún menú en especial, hacémelo saber!</h3>
+            <h4 class="subtitle menu__parrafo">Avisame si sos vegetariano, vegano, celíaco, hipertenso, etc, para que
+                también puedas disfrutar de una comida acorde a tus necesidades.</h4>
+
+            <button class="button__cta" id="menu">AVISAR MENU</button>
+
+
+        </section>
+
+
+
+    
+
+
+        <section style="display: none;" class="playmusic">
+            <div class="divIMAGEN">
+                <img class="divIMAGEN__icon" src="assets/imagenes/musica.webp" alt="">
+            </div>
+
+            <h3 class="title playmusic__title">Obviamente sé, que hay temas que no pueden faltar!</h3>
+            <h4 class="subtitle playmusic__parrafo">Acá abajo decime cuales queres escuchar</h4>
+
+            <button class="button__cta" id="canciones">RECOMENDAR TEMAS</button>
+        </section>
+
+
+
+
+
+
+        <section class="obsequios">
+            <div class="divIMAGEN">
+                <img class="divIMAGEN__icon" src="assets/imagenes/regalos.webp" alt="">
+            </div>
+
+            <h3 class="title obsequios__title">Quiero que sepas que tu presencia es lo más importante en mi fiesta y si deseas hacerme un presente, podrás dejarlo en mi mesa de regalos, o podés hacerlo por transferencia a mi cuenta...</h3>
+            <h4 class="subtitle obsequios__parrafo">y recuerda: <br> ¡Tu cariño es el mejor regalo que puedo recibir!</h4>
+
+            <div class="obsequios__datos">
+                <h5 class="absequios__alias">ALIAS: <span class="datos__span" id="alias">Eugenia.006.m</span> </h5>
+                <button class="alias__button" onclick="copyText()">
+                    <img class="copiar__icon" src="assets/vectores/copiar.svg" alt="">
+                    Copiar Alias
+                </button>
+                <div class="copy-message" id="copyMessage">¡Copiado!</div>
+
+                <h5 class="absequios__alias">CBU: <span class="datos__span" id="cbuAlias">0000003100079106222089</span> </h5>
+                <button class="cbu__button" onclick="copyCbuText()">
+                    <img class="copiar__icon" src="assets/vectores/copiar.svg" alt="">
+                    Copiar CBU
+                </button>
+                <div class="copy-message" id="copyCbuMessage" style="display: none;">¡Copiado!</div>
+            </div>
+
+        </section>
+
+
+
+ 
+
+
+        <section class="vestimenta" style="display: none;">
+
+            <div class="divIMAGEN">
+                <img class="divIMAGEN__icon" src="assets/imagenes/drescodeICON.webp" alt="">
+            </div>
+            <h4 class="title vestimenta__parrafo">Dresscode</h4>
+            <h3 class="subtitle vestimenta__title">ELEGANTE SPORT</h3>
+            <h5 class="subtitle vestimenta__parrafo">(no Celeste, no Azul)</h5>
+
+        </section>
+
+
+
+
+
+        <div class="lineSEPARADOR"></div>
+
+
+
+
+
+        <section class="redes">
+
+            <div class="divIMAGEN">
+                <img class="divIMAGEN__icon" src="assets/imagenes/insta.webp" alt="">
+            </div>
+
+            <h3 class="subtitle redes__title">Comparti tus mejores capturas, y etiquétame!</h3>
+            <h4 class="title redes__parrafo">@Euge67427</h4>
+
+
+            <a class="button__cta" href="https://www.instagram.com/euge67427/?utm_source=ig_web_button_share_sheet">
+                Seguir en Instagram
+            </a>
+
+        </section>
+
+
+
+
+        <div class="lineSEPARADOR"></div>
+
+
+
+        <section class="swiper mySwiper" id="fotos" data-aos="fade-up">
+            <h3 class="title title--fotos" data-aos="fade-up">Mis Fotos</h3>
+            <h5 class="subtitle parrafo--fotos" data-aos="fade-right">Desliza (ó toca para ampliar)</h5>
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <a href="assets/imagenes/fotos/uno.webp" class="fancybox" data-fancybox="gallery">
+                        <img class="swiper__img" src="assets/imagenes/fotos/uno.webp" alt="">
+                    </a>
+                </div>
+                <div class="swiper-slide">
+                    <a href="assets/imagenes/fotos/dos.webp" class="fancybox" data-fancybox="gallery">
+                        <img class="swiper__img" src="assets/imagenes/fotos/dos.webp" alt="">
+                    </a>
+                </div>
+                <div class="swiper-slide">
+                    <a href="assets/imagenes/fotos/tres.webp" class="fancybox" data-fancybox="gallery">
+                        <img class="swiper__img" src="assets/imagenes/fotos/tres.webp" alt="">
+                    </a>
+                </div>
+                <div class="swiper-slide">
+                    <a href="assets/imagenes/fotos/cuatro.webp" class="fancybox" data-fancybox="gallery">
+                        <img class="swiper__img" src="assets/imagenes/fotos/cuatro.webp" alt="">
+                    </a>
+                </div>
+                <div class="swiper-slide">
+                    <a href="assets/imagenes/fotos/cinco.webp" class="fancybox" data-fancybox="gallery">
+                        <img class="swiper__img" src="assets/imagenes/fotos/cinco.webp" alt="">
+                    </a>
+                </div>
+                <div class="swiper-slide">
+                    <a href="assets/imagenes/fotos/seis.webp" class="fancybox" data-fancybox="gallery">
+                        <img class="swiper__img" src="assets/imagenes/fotos/seis.webp" alt="">
+                    </a>
+                </div>
+                <div class="swiper-slide">
+                    <a href="assets/imagenes/fotos/siete.webp" class="fancybox" data-fancybox="gallery">
+                        <img class="swiper__img" src="assets/imagenes/fotos/siete.webp" alt="">
+                    </a>
+                </div>
+                <div class="swiper-slide">
+                    <a href="assets/imagenes/fotos/ocho.webp" class="fancybox" data-fancybox="gallery">
+                        <img class="swiper__img" src="assets/imagenes/fotos/ocho.webp" alt="">
+                    </a>
+                </div>
+                <div class="swiper-slide">
+                    <a href="assets/imagenes/fotos/nueve.webp" class="fancybox" data-fancybox="gallery">
+                        <img class="swiper__img" src="assets/imagenes/fotos/nueve.webp" alt="">
+                    </a>
+                </div>
+                <div class="swiper-slide">
+                    <a href="assets/imagenes/fotos/diez.webp" class="fancybox" data-fancybox="gallery">
+                        <img class="swiper__img" src="assets/imagenes/fotos/diez.webp" alt="">
+                    </a>
+                </div>
+                <!-- Agrega más swiper-slide según sea necesario -->
+            </div>
+        </section>
+
+
+
+
+     
+       
+
+
+    </main>
+
+
+    <section class="pie">
+
+        <div class="divIMAGEN">
+            <img class="divIMAGEN__icon divIMAGEN__title" src="assets/imagenes/titleFINAL.webp" alt="">
+        </div>
+
+        <p class="footer__frase">No faltes porque quiero que seas parte de uno de los días más importantes de mi vida.</p>
+
+
+    </section>
+
+        <footer class="footer__final1">
+        <div class="footer__inner1">
+            <div class="footer__brand1">
+                <p class="footer__text1">
+                    Página creada por <strong>Luno Digitales</strong>
+                    para los 15 años de <strong>Eugenia</strong>.<br>
+                    Todos los derechos reservados. <br>Visítano en:
+                </p>
+
+            </div>
+
+
+            <a class="footer__site1" href="https://www.luno.net.ar" target="_blank" rel="noopener">www.luno.net.ar</a>
+            <div class="footer__social3">
+                <p class="footer__follow1">Síguenos en nuestras redes</p>
+                <a class="icon-link1"
+                    href="https://www.instagram.com/lunodigitales?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                    aria-label="Instagram de Luno Digitales">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"
+                            fill="none" />
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5" fill="none" />
+                        <circle cx="18.2" cy="5.8" r="0.7" fill="currentColor" />
+                    </svg>
+                </a>
+                <a class="icon-link1" href="https://www.facebook.com/profile.php?id=61581720891655" target="_blank"
+                    rel="noopener" aria-label="Facebook de Luno Digitales">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+    <style>
+        /* ///////////////// footer /////////////////////// */
+
+
+        .footer__final1 {
+            background: linear-gradient(180deg, #4a4a4a 0%, #949494 100%);
+            color: #ffffff;
+            padding: 1.5em 0;
+
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            font-size: 14px;
+            width: clamp(100px, 100%, 1800px);
+            text-align: center;
+            margin: 0 auto 0;
+        }
+
+        .footer__inner1 {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: center;
+            text-align: center;
+            padding: 0 1em;
+        }
+
+        .footer__text1 {
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .footer__text1 strong {
+            color: #0b0b0b;
+            font-weight: 700;
+        }
+
+        .footer__site1 {
+            display: inline-block;
+            margin-top: 8px;
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 600;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .footer__site1:hover {
+            text-decoration: underline;
+        }
+
+        .footer__social3 {
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+
+        .footer__follow1 {
+            margin: 0;
+            font-size: 14px;
+            color: #414141;
+            font-weight: 500;
+        }
+
+        .footer__final1 .icon-link1 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #414141;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .footer__final1 .icon-link1 svg {
+            width: 28px !important;
+            height: 28px !important;
+            display: block;
+            margin: 0;
+        }
+
+        .footer__final1 .icon-link1:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="javascript/script.js?v10"></script>
+</body>
+
+</html>
